@@ -25,6 +25,7 @@ import { registerProjectCommands } from "./views/projectCommands";
 import { ProjectWatcher, findProjectRoot } from "./views/projectWatcher";
 import { liveOwner, ProjectTreeProvider, type ProjectTreeNode } from "./views/projectTree";
 import { PLUGIN, luaStubs } from "./lua/stubs";
+import { CLU_API, CLU_API_FILE } from "./lua/cluApi";
 import { PLUGIN_FILE, STUB_DIR, mergeLuarc } from "./lua/luarc";
 import { buildIndex, type ProjectIndex } from "./project/assist";
 import { registerEditorAssist } from "./views/editorAssist";
@@ -609,13 +610,15 @@ export function activate(context: vscode.ExtensionContext): void {
     devicesView.onDidChangeVisibility(liveVisibility),
     projectView.onDidChangeVisibility(liveVisibility),
   );
-  // LuaLS stubs: .opengr8on/luals/opengr8on.lua (git-ignored) + .luarc.json library entry.
+  // LuaLS stubs: .opengr8on/luals/opengr8on.lua (git-ignored) + .luarc.json library entry; next to it
+  // the firmware script API (opengr8on-clu.lua: OBJECT / SYSTEM, logging, MQTT.*, MySensors.*).
   let lastStubs = "";
   const writeLuaStubs = async (w: ProjectWatcher) => {
     const { text, conflicts } = luaStubs(w.resolved, registry());
     if (text !== lastStubs) {
       await vscode.workspace.fs.writeFile(vscode.Uri.joinPath(w.root, ...STUB_DIR.split("/"), "opengr8on.lua"), Buffer.from(text, "utf8"));
       await vscode.workspace.fs.writeFile(vscode.Uri.joinPath(w.root, ...PLUGIN_FILE.split("/")), Buffer.from(PLUGIN, "utf8"));
+      await vscode.workspace.fs.writeFile(vscode.Uri.joinPath(w.root, ...STUB_DIR.split("/"), CLU_API_FILE), Buffer.from(CLU_API, "utf8"));
       lastStubs = text;
     }
     if (conflicts.length) log.appendLine(`lua stubs: ids with different classes on different CLUs: ${conflicts.join(", ")}`);

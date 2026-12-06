@@ -79,3 +79,12 @@ describe("mergeLuarc", () => {
     expect(() => mergeLuarc("{ // c\n}")).toThrow(/not valid JSON/);
   });
 });
+
+describe("CLU_API (firmware script API definitions)", () => {
+  it("is a LuaLS meta file with the firmware globals", async () => {
+    const { CLU_API, CLU_API_FILE } = await import("../../src/lua/cluApi");
+    expect(CLU_API_FILE).toBe("opengr8on-clu.lua");
+    expect(CLU_API.startsWith("---@meta")).toBe(true);
+    for (const name of ["OBJECT = {}", "SYSTEM = {}", "MQTT = {}", "MySensors = {}", "function logInfo("]) expect(CLU_API).toContain(name);
+  });
+});
