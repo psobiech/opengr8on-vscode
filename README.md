@@ -26,7 +26,8 @@ OM.LUA / USER.LUA Object Managera bajt w bajt dla wszystkich sprawdzonych prawdz
   ze sprawdzeniem po zapisie, **porównanie** z tym, co działa na CLU.
 - **Import** projektu Object Managera (`.omp`) albo bieżącego OM.LUA z CLU.
 - **Podpowiedzi Lua** z definicji urządzeń Grenton (LuaLS / sumneko.lua), notacja OM
-  `CLU->OBIEKT->Cecha` z przyjaznymi nazwami, wykonanie zaznaczenia na CLU.
+  `CLU->OBIEKT->Cecha` z przyjaznymi nazwami, API skryptów firmware opengr8on-clu-esp32 (`MQTT.*`,
+  `MySensors.*`, log), wykonanie zaznaczenia na CLU.
 - **Interfejs po polsku i po angielsku** (zgodnie z językiem VS Code).
 
 **Instrukcja obsługi (ze zrzutami ekranu): [docs/INSTRUKCJA.md](docs/INSTRUKCJA.md)** · przykładowy

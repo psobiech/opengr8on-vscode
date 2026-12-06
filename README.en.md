@@ -24,7 +24,8 @@ Object Manager's OM.LUA / USER.LUA byte for byte for every real file tested (see
   verification, **compare** with what runs on the CLU.
 - **Import** an Object Manager project (`.omp`) or a CLU's current OM.LUA.
 - **Lua IntelliSense** from the Grenton interface XMLs (LuaLS / sumneko.lua), OM notation
-  `CLU->OBJECT->Feature` with friendly names, run selection on a CLU.
+  `CLU->OBJECT->Feature` with friendly names, the opengr8on-clu-esp32 firmware script API (`MQTT.*`,
+  `MySensors.*`, logging), run selection on a CLU.
 - **UI in English and Polish** (follows the VS Code display language).
 
 **Instrukcja obsługi (PL, ze zrzutami ekranu): [docs/INSTRUKCJA.md](docs/INSTRUKCJA.md)** ·
